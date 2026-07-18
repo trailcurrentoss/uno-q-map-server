@@ -1,0 +1,14 @@
+{
+  "name": "unoq-map-backend",
+  "version": "0.3.0",
+  "description": "UnoQ example — fans arduino-router MCU messages out over a websocket + POI search.",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "11.3.0",
+    "express": "4.19.2",
+    "ws": "8.18.0"
+  }
+}

@@ -1,0 +1,17 @@
+# Force the Uno Q's USB-C role switch into host mode the moment the
+# kernel binds the driver and exposes the sysfs entry. This runs
+# before any systemd targets, so the SD reader / USB hub can enumerate
+# in time for fstab to see the LABEL=UNOQ_TILES device.
+#
+# Fires on:
+#   - "add" event for the usb_role_switch subsystem
+#   - the specific device name "4e00000.usb-role-switch" (the SoC's
+#     USB-C role controller — not the hub's downstream role switches)
+#
+# Verify with:
+#   udevadm test /sys/class/usb_role/4e00000.usb-role-switch
+#   sudo udevadm control --reload && sudo udevadm trigger --action=change \
+#       --subsystem-match=usb_role_switch
+#   cat /sys/class/usb_role/4e00000.usb-role-switch/role
+
+ACTION=="add|change", SUBSYSTEM=="usb_role_switch", KERNEL=="4e00000.usb-role-switch", ATTR{role}="host"

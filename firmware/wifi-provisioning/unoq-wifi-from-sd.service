@@ -1,0 +1,22 @@
+[Unit]
+Description=UnoQ Wi-Fi provisioning from SD card
+Wants=NetworkManager.service
+After=NetworkManager.service
+
+[Service]
+Type=oneshot
+# The worker script parses wifi.conf on the SD card, hands the
+# credentials to nmcli, brings the connection up, then shreds the
+# plaintext file. Rerun-safe.
+ExecStart=/usr/local/sbin/wifi-from-sd.sh
+StandardOutput=journal
+StandardError=journal
+
+# Small hardening — the script doesn't need most privileges but does
+# need CAP_NET_ADMIN (via nmcli D-Bus, which handles it) and write
+# access to the SD card + /var/lib/unoq-wifi.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/mnt/unoq-sd /var/lib/unoq-wifi
+ProtectHome=yes
+PrivateTmp=yes

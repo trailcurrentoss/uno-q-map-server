@@ -1,0 +1,26 @@
+{
+  "options": {
+    "paths": {
+      "root":    "/data",
+      "fonts":   "/data/fonts",
+      "styles":  "/data/styles",
+      "sprites": "/data/sprites",
+      "mbtiles": "/data/tiles"
+    },
+    "serveStaticMaps": false,
+    "cors": true
+  },
+  "data": {
+    "map": {
+      "mbtiles": "map.mbtiles"
+    }
+  },
+  "styles": {
+    "3d-dark": {
+      "style": "3d-dark/style.json"
+    },
+    "3d": {
+      "style": "3d/style.json"
+    }
+  }
+}

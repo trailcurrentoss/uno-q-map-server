@@ -1,0 +1,14 @@
+[Unit]
+Description=Watch for wifi.conf on the Uno Q SD card
+Wants=NetworkManager.service
+After=NetworkManager.service local-fs.target
+
+[Path]
+# Fires as soon as wifi.conf appears on the mounted SD card.
+# The path watches for creation, so mounting the SD card (systemd
+# automount, udisks, or fstab) after boot will still trigger it.
+PathExists=/mnt/unoq-sd/wifi.conf
+Unit=unoq-wifi-from-sd.service
+
+[Install]
+WantedBy=multi-user.target

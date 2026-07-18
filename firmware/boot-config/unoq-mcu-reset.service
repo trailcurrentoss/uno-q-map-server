@@ -1,0 +1,24 @@
+[Unit]
+Description=Reset the STM32U585 MCU after arduino-router is up
+Documentation=file:///home/arduino/firmware/boot-config/README.md
+# arduino-router opens /dev/ttyHS1 to the MCU during its own startup.
+# On boot the MCU sketch's serial output sometimes doesn't reach the
+# router until the MCU is externally reset — the boot enumeration of
+# the internal bridge races the sketch's own Serial init.
+# Resetting after the router is up guarantees the sketch reconnects
+# to a live serial channel.
+After=arduino-router.service
+Requires=arduino-router.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# Small delay so arduino-router has finished opening its serial before
+# we bounce the MCU under it.
+ExecStartPre=/usr/bin/sleep 2
+ExecStart=/usr/local/bin/arduino-reset
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

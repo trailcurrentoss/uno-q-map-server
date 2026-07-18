@@ -1,0 +1,61 @@
+name: unoq-map
+
+# UnoQ example — three-container stack.
+#
+# The backend runs with `network_mode: host` so it can reach the
+# arduino-router monitor proxy at 127.0.0.1:7500 (that endpoint only
+# binds to loopback on the Uno Q). The frontend gets `extra_hosts` so
+# its nginx can proxy /api and /ws through host.docker.internal to the
+# host-network backend.
+
+services:
+  frontend:
+    image: unoq-map-frontend:latest
+    build:
+      context: ./containers/frontend
+      dockerfile: Dockerfile
+    volumes:
+      - "./data/keys/server.crt:/etc/nginx/certs/server.crt:ro"
+      - "./data/keys/server.key:/etc/nginx/certs/server.key:ro"
+    ports:
+      - "80:80"
+      - "443:443"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      - backend
+      - tileserver
+    restart: unless-stopped
+
+  backend:
+    image: unoq-map-backend:latest
+    build:
+      context: ./containers/backend
+      dockerfile: Dockerfile
+    network_mode: host
+    volumes:
+      # POI SQLite database — same SD card as the MBTiles. Bind-mounted
+      # read-only; if the file doesn't exist the search endpoint returns
+      # 503 but the rest of the backend still works.
+      - "${POI_DB_PATH:-./data/tileserver/pois.sqlite}:/data/pois.sqlite:ro"
+    environment:
+      - PORT=3000
+      - ROUTER_HOST=127.0.0.1
+      - ROUTER_PORT=7500
+      - POI_DB_PATH=/data/pois.sqlite
+    restart: unless-stopped
+
+  tileserver:
+    image: unoq-map-tileserver:latest
+    build:
+      context: ./containers/tileserver
+      dockerfile: Dockerfile
+    volumes:
+      - "${MBTILES_PATH:-./data/tileserver/map.mbtiles}:/data/tiles/map.mbtiles:ro"
+    healthcheck:
+      test: ["CMD-SHELL", "node /usr/src/app/src/healthcheck.js"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped

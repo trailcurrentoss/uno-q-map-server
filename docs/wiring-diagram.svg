@@ -1,0 +1,343 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 840" font-family="Inter, Helvetica, Arial, sans-serif">
+
+  <!--
+    Wire colors — I²C + power only.
+    The microSD is no longer wired to header pins; it attaches to the Uno Q's
+    USB-C port through a USB hub with a USB microSD card reader in it.
+      3V3  = orange #ff8c00
+      GND  = black  #1a1a1a
+      SDA  = pink   #e91e63
+      SCL  = brown  #6d4c41
+  -->
+
+  <defs>
+    <marker id="arr-3v3"  markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#ff8c00"/></marker>
+    <marker id="arr-gnd"  markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#1a1a1a"/></marker>
+    <marker id="arr-sda"  markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#e91e63"/></marker>
+    <marker id="arr-scl"  markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#6d4c41"/></marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1100" height="840" fill="#f8f9fa"/>
+
+  <!-- ============ Title bar ============ -->
+  <rect width="1100" height="54" fill="#ffffff"/>
+  <rect y="54" width="1100" height="3" fill="#52a441"/>
+  <text x="24"  y="35" font-size="16" font-weight="700" fill="#52a441">TrailCurrent Uno Q Example</text>
+  <text x="284" y="35" font-size="13" fill="#495057">DFRobot Gravity GNSS wires to the header (I²C); microSD attaches via a USB hub on the USB-C port</text>
+
+  <!-- ============ Legend ============ -->
+  <rect x="30" y="70" width="1040" height="30" fill="#ffffff" stroke="#dee2e6" stroke-width="1" rx="4"/>
+  <text x="42" y="90" font-size="10" font-weight="700" fill="#212529">Wire colors:</text>
+
+  <g font-size="10" fill="#212529">
+    <rect x="128" y="80" width="18" height="10" fill="#ff8c00" rx="2"/>
+    <text x="150" y="89">3.3 V</text>
+
+    <rect x="190" y="80" width="18" height="10" fill="#1a1a1a" rx="2"/>
+    <text x="212" y="89">GND</text>
+
+    <rect x="252" y="80" width="18" height="10" fill="#e91e63" rx="2"/>
+    <text x="274" y="89">SDA</text>
+
+    <rect x="312" y="80" width="18" height="10" fill="#6d4c41" rx="2"/>
+    <text x="334" y="89">SCL</text>
+
+    <rect x="392" y="80" width="30" height="10" fill="#495057" rx="1"/>
+    <text x="428" y="89">USB-C cable (hub → Uno Q)</text>
+
+    <rect x="800" y="80" width="18" height="10" fill="#dee2e6" stroke="#adb5bd" stroke-width="0.5" rx="2"/>
+    <text x="822" y="89" fill="#6c757d">Header pins we don't touch</text>
+  </g>
+
+  <!-- ================================================================== -->
+  <!-- ============ USB HUB + microSD READER (left) ===================== -->
+  <!-- ================================================================== -->
+  <rect x="30" y="120" width="200" height="290" fill="#ffffff" stroke="#dee2e6" stroke-width="1.5" rx="6"/>
+  <rect x="30" y="120" width="200" height="26" fill="#495057" rx="6"/>
+  <rect x="30" y="138" width="200" height="8" fill="#495057"/>
+  <text x="130" y="138" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="700">USB Hub + SD Reader</text>
+  <text x="130" y="162" text-anchor="middle" font-size="10" fill="#495057">microSD attaches via USB, not GPIO</text>
+  <text x="130" y="176" text-anchor="middle" font-size="9" fill="#6c757d">Any standard USB SD reader works</text>
+
+  <!-- microSD card sticking up out of the reader -->
+  <path d="M56 200 L84 200 L88 204 L88 232 L56 232 Z" fill="#dcedd9" stroke="#adb5bd" stroke-width="1"/>
+  <text x="72" y="220" text-anchor="middle" font-size="7" fill="#495057" font-weight="700">microSD</text>
+
+  <!-- USB microSD card reader body (thumbdrive form-factor) -->
+  <rect x="42" y="234" width="60" height="22" fill="#e9ecef" stroke="#adb5bd" stroke-width="1" rx="3"/>
+  <text x="72" y="248" text-anchor="middle" font-size="8" fill="#495057" font-weight="700">USB SD Reader</text>
+
+  <!-- USB-A tongue of the reader plugged into hub port 1 -->
+  <rect x="102" y="238" width="14" height="14" fill="#adb5bd" stroke="#6c757d" stroke-width="0.5" rx="1"/>
+
+  <!-- Hub body -->
+  <rect x="116" y="230" width="94" height="70" fill="#212529" stroke="#000" stroke-width="1" rx="4"/>
+  <text x="163" y="258" text-anchor="middle" font-size="10" fill="#dcedd9" font-weight="700">USB Hub</text>
+  <text x="163" y="271" text-anchor="middle" font-size="7" fill="#b8d4ab">powered · 4-port</text>
+
+  <!-- USB-A ports on hub — 3 visible slots on the LEFT face (port 1 occupied by reader) -->
+  <rect x="116" y="238" width="8" height="14" fill="#495057" stroke="#000" stroke-width="0.3"/>
+  <rect x="116" y="256" width="8" height="14" fill="#495057" stroke="#000" stroke-width="0.3"/>
+  <rect x="116" y="274" width="8" height="14" fill="#495057" stroke="#000" stroke-width="0.3"/>
+
+  <!-- USB-C receptacle on the RIGHT face of the hub (cable to Uno Q exits here) -->
+  <rect x="210" y="234" width="14" height="22" fill="#495057" stroke="#212529" stroke-width="1" rx="3"/>
+  <text x="217" y="288" text-anchor="middle" font-size="6" fill="#495057" font-weight="700" letter-spacing="0.3">USB-C OUT</text>
+
+  <!-- Explainer text -->
+  <text x="130" y="322" text-anchor="middle" font-size="9" fill="#495057">The Uno Q enumerates the reader</text>
+  <text x="130" y="336" text-anchor="middle" font-size="9" fill="#495057">as a USB mass-storage device.</text>
+  <text x="130" y="358" text-anchor="middle" font-size="9" fill="#495057" font-style="italic">No SPI wiring needed for storage.</text>
+  <text x="130" y="380" text-anchor="middle" font-size="9" fill="#495057">Only the GNSS uses header pins</text>
+  <text x="130" y="394" text-anchor="middle" font-size="9" fill="#495057">(3V3, GND, SDA, SCL).</text>
+
+  <!-- ================================================================== -->
+  <!-- ============ ARDUINO UNO Q BOARD (center) ========================= -->
+  <!-- ================================================================== -->
+
+  <!-- Board PCB -->
+  <rect x="290" y="120" width="520" height="290" fill="#3d7d31" stroke="#2c5a23" stroke-width="2" rx="6"/>
+
+  <!-- Model label -->
+  <text x="550" y="142" text-anchor="middle" font-size="11" fill="#dcedd9" font-weight="700">Arduino UNO Q — top view</text>
+  <text x="550" y="156" text-anchor="middle" font-size="9" fill="#b8d4ab">4 GB RAM · 32 GB eMMC · Qualcomm Dragonwing QRB2210 + STM32U585</text>
+
+  <!-- USB-C (protruding on left edge) — receives the hub's USB-C cable -->
+  <rect x="278" y="222" width="18" height="46" fill="#495057" stroke="#212529" stroke-width="1.5" rx="3"/>
+  <text x="287" y="248" text-anchor="middle" font-size="7" fill="#dcedd9" font-weight="600" letter-spacing="0.4">USB-C</text>
+
+  <!-- QRB2210 MPU chip -->
+  <rect x="322" y="272" width="140" height="80" fill="#212529" stroke="#1a1a1a" stroke-width="1" rx="2"/>
+  <text x="392" y="298" text-anchor="middle" font-size="10" fill="#dcedd9" font-weight="700">QRB2210</text>
+  <text x="392" y="312" text-anchor="middle" font-size="8" fill="#b8d4ab">MPU · Cortex-A53 ×4</text>
+  <text x="392" y="324" text-anchor="middle" font-size="8" fill="#b8d4ab">Debian + Docker</text>
+  <text x="392" y="342" text-anchor="middle" font-size="7" fill="#b8d4ab" font-style="italic">USB storage + PWA stack</text>
+
+  <!-- STM32U585 MCU chip -->
+  <rect x="546" y="272" width="118" height="80" fill="#212529" stroke="#1a1a1a" stroke-width="1" rx="2"/>
+  <text x="605" y="298" text-anchor="middle" font-size="10" fill="#dcedd9" font-weight="700">STM32U585</text>
+  <text x="605" y="312" text-anchor="middle" font-size="8" fill="#b8d4ab">MCU · Cortex-M33</text>
+  <text x="605" y="324" text-anchor="middle" font-size="8" fill="#b8d4ab">Arduino sketch</text>
+  <text x="605" y="342" text-anchor="middle" font-size="7" fill="#b8d4ab" font-style="italic">I²C bridge to MPU</text>
+
+  <!-- ============ Top header pins (upper-right: D8, D9, D10-D13, GND, AREF, SDA, SCL) ============ -->
+  <rect x="466" y="216" width="200" height="18" fill="#212529" stroke="#1a1a1a" stroke-width="0.5" rx="1"/>
+
+  <!-- D8 (unused) -->
+  <rect x="470" y="219" width="16" height="12" fill="#dee2e6" stroke="#adb5bd" stroke-width="0.5" rx="1"/>
+  <text x="478" y="248" text-anchor="middle" font-size="9" fill="#495057" font-weight="700">D8</text>
+
+  <!-- D9 (unused) -->
+  <rect x="490" y="219" width="16" height="12" fill="#dee2e6" stroke="#adb5bd" stroke-width="0.5" rx="1"/>
+  <text x="498" y="248" text-anchor="middle" font-size="9" fill="#495057" font-weight="700">D9</text>
+
+  <!-- D10 (unused — no SPI wiring) -->
+  <rect x="510" y="219" width="16" height="12" fill="#dee2e6" stroke="#adb5bd" stroke-width="0.5" rx="1"/>
+  <text x="518" y="248" text-anchor="middle" font-size="9" fill="#495057" font-weight="700">D10</text>
+
+  <!-- D11 (unused) -->
+  <rect x="530" y="219" width="16" height="12" fill="#dee2e6" stroke="#adb5bd" stroke-width="0.5" rx="1"/>
+  <text x="538" y="248" text-anchor="middle" font-size="9" fill="#495057" font-weight="700">D11</text>
+
+  <!-- D12 (unused) -->
+  <rect x="550" y="219" width="16" height="12" fill="#dee2e6" stroke="#adb5bd" stroke-width="0.5" rx="1"/>
+  <text x="558" y="248" text-anchor="middle" font-size="9" fill="#495057" font-weight="700">D12</text>
+
+  <!-- D13 (unused) -->
+  <rect x="570" y="219" width="16" height="12" fill="#dee2e6" stroke="#adb5bd" stroke-width="0.5" rx="1"/>
+  <text x="578" y="248" text-anchor="middle" font-size="9" fill="#495057" font-weight="700">D13</text>
+
+  <!-- GND -->
+  <rect x="590" y="219" width="16" height="12" fill="#dee2e6" stroke="#adb5bd" stroke-width="0.5" rx="1"/>
+  <text x="598" y="248" text-anchor="middle" font-size="9" fill="#495057" font-weight="700">GND</text>
+
+  <!-- AREF (unused) -->
+  <rect x="610" y="219" width="16" height="12" fill="#dee2e6" stroke="#adb5bd" stroke-width="0.5" rx="1"/>
+  <text x="618" y="248" text-anchor="middle" font-size="9" fill="#495057" font-weight="700">AREF</text>
+
+  <!-- SDA -->
+  <rect x="630" y="219" width="16" height="12" fill="#e91e63" stroke="#ad1457" stroke-width="0.5" rx="1"/>
+  <text x="638" y="248" text-anchor="middle" font-size="9" fill="#212529" font-weight="700">SDA</text>
+  <text x="638" y="260" text-anchor="middle" font-size="8" fill="#880e4f" font-weight="700">I²C</text>
+
+  <!-- SCL -->
+  <rect x="650" y="219" width="16" height="12" fill="#6d4c41" stroke="#4e342e" stroke-width="0.5" rx="1"/>
+  <text x="658" y="248" text-anchor="middle" font-size="9" fill="#212529" font-weight="700">SCL</text>
+  <text x="658" y="260" text-anchor="middle" font-size="8" fill="#3e2723" font-weight="700">I²C</text>
+
+  <!-- ============ Bottom-left header (power) — 3V3 and GND highlighted ============ -->
+  <rect x="317" y="378" width="176" height="18" fill="#212529" stroke="#1a1a1a" stroke-width="0.5" rx="1"/>
+
+  <rect x="321" y="381" width="16" height="12" fill="#dee2e6" stroke="#adb5bd" stroke-width="0.5" rx="1"/>
+  <text x="329" y="410" text-anchor="middle" font-size="8" fill="#495057" font-weight="700">IOREF</text>
+
+  <rect x="341" y="381" width="16" height="12" fill="#dee2e6" stroke="#adb5bd" stroke-width="0.5" rx="1"/>
+  <text x="349" y="410" text-anchor="middle" font-size="8" fill="#495057" font-weight="700">RST</text>
+
+  <rect x="361" y="381" width="16" height="12" fill="#ff8c00" stroke="#c76a00" stroke-width="0.5" rx="1"/>
+  <text x="369" y="410" text-anchor="middle" font-size="9" fill="#212529" font-weight="700">3V3</text>
+
+  <rect x="381" y="381" width="16" height="12" fill="#dee2e6" stroke="#adb5bd" stroke-width="0.5" rx="1"/>
+  <text x="389" y="410" text-anchor="middle" font-size="9" fill="#495057" font-weight="700">5V</text>
+
+  <rect x="401" y="381" width="16" height="12" fill="#1a1a1a" stroke="#000" stroke-width="0.5" rx="1"/>
+  <text x="409" y="410" text-anchor="middle" font-size="9" fill="#212529" font-weight="700">GND</text>
+
+  <rect x="421" y="381" width="16" height="12" fill="#dee2e6" stroke="#adb5bd" stroke-width="0.5" rx="1"/>
+  <text x="429" y="410" text-anchor="middle" font-size="9" fill="#495057" font-weight="700">GND</text>
+
+  <rect x="441" y="381" width="16" height="12" fill="#dee2e6" stroke="#adb5bd" stroke-width="0.5" rx="1"/>
+  <text x="449" y="410" text-anchor="middle" font-size="9" fill="#495057" font-weight="700">VIN</text>
+
+  <!-- Bottom-right analog header (A4/A5 = SDA/SCL mirrors) -->
+  <rect x="597" y="378" width="112" height="18" fill="#212529" stroke="#1a1a1a" stroke-width="0.5" rx="1"/>
+  <g>
+    <rect x="601" y="381" width="12" height="12" fill="#dee2e6" stroke="#adb5bd" stroke-width="0.5" rx="1"/>
+    <text x="607" y="410" text-anchor="middle" font-size="7" fill="#495057">A0</text>
+    <rect x="617" y="381" width="12" height="12" fill="#dee2e6" stroke="#adb5bd" stroke-width="0.5" rx="1"/>
+    <text x="623" y="410" text-anchor="middle" font-size="7" fill="#495057">A1</text>
+    <rect x="633" y="381" width="12" height="12" fill="#dee2e6" stroke="#adb5bd" stroke-width="0.5" rx="1"/>
+    <text x="639" y="410" text-anchor="middle" font-size="7" fill="#495057">A2</text>
+    <rect x="649" y="381" width="12" height="12" fill="#dee2e6" stroke="#adb5bd" stroke-width="0.5" rx="1"/>
+    <text x="655" y="410" text-anchor="middle" font-size="7" fill="#495057">A3</text>
+    <rect x="665" y="381" width="12" height="12" fill="#e91e63" stroke="#ad1457" stroke-width="0.5" rx="1" opacity="0.5"/>
+    <text x="671" y="410" text-anchor="middle" font-size="7" fill="#495057" font-style="italic">A4</text>
+    <rect x="681" y="381" width="12" height="12" fill="#6d4c41" stroke="#4e342e" stroke-width="0.5" rx="1" opacity="0.5"/>
+    <text x="687" y="410" text-anchor="middle" font-size="7" fill="#495057" font-style="italic">A5</text>
+  </g>
+  <text x="653" y="421" text-anchor="middle" font-size="7" fill="#adb5bd" font-style="italic">A4/A5 mirror SDA/SCL — either edge works</text>
+
+  <!-- ================================================================== -->
+  <!-- ============ DFRobot Gravity GNSS (DFR1103, right) ================ -->
+  <!-- ================================================================== -->
+  <rect x="870" y="120" width="200" height="290" fill="#ffffff" stroke="#dee2e6" stroke-width="1.5" rx="6"/>
+  <rect x="870" y="120" width="200" height="26" fill="#495057" rx="6"/>
+  <rect x="870" y="138" width="200" height="8" fill="#495057"/>
+  <text x="970" y="138" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="700">DFRobot Gravity GNSS</text>
+  <text x="970" y="162" text-anchor="middle" font-size="10" fill="#495057">DFR1103 · Quectel L76K + SD3031 RTC</text>
+  <text x="970" y="176" text-anchor="middle" font-size="9" fill="#6c757d">Gravity PH2.0 4-pin · I²C mode · 3.3–5 V</text>
+
+  <!-- Module silhouette -->
+  <rect x="898" y="196" width="144" height="72" fill="#212529" stroke="#000" stroke-width="1" rx="4"/>
+  <rect x="960" y="204" width="60" height="30" fill="#495057" stroke="#000" stroke-width="0.5" rx="2"/>
+  <text x="990" y="221" text-anchor="middle" font-size="7" fill="#dcedd9" font-weight="700">L76K</text>
+  <rect x="960" y="238" width="30" height="18" fill="#495057" stroke="#000" stroke-width="0.5" rx="2"/>
+  <text x="975" y="250" text-anchor="middle" font-size="6" fill="#dcedd9">SD3031</text>
+  <text x="1010" y="252" text-anchor="middle" font-size="6" fill="#adb5bd" font-style="italic">RTC</text>
+
+  <!-- Antenna icon (SMA on the DFRobot module) -->
+  <circle cx="918" cy="224" r="10" fill="none" stroke="#adb5bd" stroke-width="1"/>
+  <path d="M912 224 L924 224 M918 218 L918 230" stroke="#adb5bd" stroke-width="1"/>
+  <text x="918" y="252" text-anchor="middle" font-size="7" fill="#adb5bd" letter-spacing="0.4">ANT</text>
+
+  <!-- Gravity 4-pin PH2.0 connector: wires exit from the left edge. -->
+  <rect x="874" y="286" width="42" height="88" fill="#212529" stroke="#000" stroke-width="1" rx="2"/>
+  <g text-anchor="middle" fill="#ffffff">
+    <text x="895" y="299" font-size="9" font-weight="700">+</text>
+    <text x="895" y="308" font-size="6" fill="#b8d4ab">VCC · P4</text>
+    <text x="895" y="321" font-size="9" font-weight="700">−</text>
+    <text x="895" y="330" font-size="6" fill="#b8d4ab">GND · P3</text>
+    <text x="895" y="343" font-size="9" font-weight="700">C/R</text>
+    <text x="895" y="352" font-size="6" fill="#b8d4ab">SCL · P2</text>
+    <text x="895" y="365" font-size="9" font-weight="700">D/T</text>
+    <text x="895" y="374" font-size="6" fill="#b8d4ab">SDA · P1</text>
+  </g>
+
+  <!-- ================================================================== -->
+  <!-- ============ WIRE ROUTING ========================================= -->
+  <!-- ================================================================== -->
+
+  <!-- USB-C cable from hub → Uno Q USB-C port (thick gray, no arrow) -->
+  <line x1="224" y1="245" x2="278" y2="245" stroke="#495057" stroke-width="5" stroke-linecap="round"/>
+  <text x="251" y="238" text-anchor="middle" font-size="8" fill="#495057" font-weight="700" font-style="italic">USB-C</text>
+
+  <!-- GNSS → Uno Q (Gravity connector: Pin 4 +/VCC, Pin 3 -/GND, Pin 2 C/R/SCL, Pin 1 D/T/SDA) -->
+  <!-- Gravity Pin 4 (VCC/+) at y=299 → under the board → Uno Q 3V3 (369, 396) — ORANGE -->
+  <polyline points="874,299 838,299 838,436 369,436 369,396" fill="none" stroke="#ff8c00" stroke-width="2.2" marker-end="url(#arr-3v3)"/>
+  <!-- Gravity Pin 3 (GND/-) at y=321 → under the board → Uno Q GND (409, 396) — BLACK -->
+  <polyline points="874,321 834,321 834,444 409,444 409,396" fill="none" stroke="#1a1a1a" stroke-width="2.2" marker-end="url(#arr-gnd)"/>
+  <!-- Gravity Pin 2 (SCL/CR) at y=343 → over top → Uno Q SCL (658, 216) — BROWN -->
+  <polyline points="874,343 826,343 826,116 658,116 658,216" fill="none" stroke="#6d4c41" stroke-width="2" marker-end="url(#arr-scl)"/>
+  <!-- Gravity Pin 1 (SDA/DT) at y=365 → over top → Uno Q SDA (638, 216) — PINK -->
+  <polyline points="874,365 830,365 830,102 638,102 638,216" fill="none" stroke="#e91e63" stroke-width="2" marker-end="url(#arr-sda)"/>
+
+  <!-- ================================================================== -->
+  <!-- ============ MCU-side routing note ================================ -->
+  <!-- ================================================================== -->
+  <rect x="30" y="450" width="1040" height="52" fill="#fff3e0" stroke="#b86e00" stroke-width="1" rx="4"/>
+  <text x="550" y="470" text-anchor="middle" font-size="12" font-weight="700" fill="#8a5200">The GNSS wires to the STM32U585 MCU pins on the header — not directly to the QRB2210 MPU</text>
+  <text x="550" y="486" text-anchor="middle" font-size="10" fill="#8a5200">The Uno Q's qupfw firmware locks the SE0 register as I²C read-only before Linux boots, disabling MPU access to the header buses.</text>
+  <text x="550" y="498" text-anchor="middle" font-size="10" fill="#8a5200">The MCU's sketch reads the GNSS and forwards NMEA to the MPU over USB CDC. microSD sits on the MPU's USB directly — no MCU bridge needed.</text>
+
+  <!-- ================================================================== -->
+  <!-- ============ WIRING TABLE — GNSS only ============================ -->
+  <!-- ================================================================== -->
+  <rect x="30" y="520" width="1040" height="176" fill="#ffffff" stroke="#dee2e6" stroke-width="1.5" rx="6"/>
+  <text x="550" y="542" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">Cable pinout — GNSS to header (I²C)</text>
+  <line x1="50" y1="551" x2="1050" y2="551" stroke="#dee2e6" stroke-width="1"/>
+
+  <!-- Column headers -->
+  <rect x="50" y="560" width="1000" height="22" fill="#e9ecef" stroke="#ced4da"/>
+  <text x="98"  y="576" font-size="11" font-weight="700" fill="#212529">Signal</text>
+  <text x="260" y="576" font-size="11" font-weight="700" fill="#212529">Uno Q pin</text>
+  <text x="440" y="576" font-size="11" font-weight="700" fill="#212529">Peripheral pin</text>
+  <text x="640" y="576" font-size="11" font-weight="700" fill="#212529">Wire color</text>
+  <text x="830" y="576" font-size="11" font-weight="700" fill="#212529">Notes</text>
+
+  <!-- GNSS section header -->
+  <rect x="50" y="582" width="1000" height="22" fill="#495057"/>
+  <text x="550" y="598" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff" letter-spacing="0.4">DFRobot GRAVITY GNSS (DFR1103) — Gravity PH2.0 4-pin cable · I²C mode</text>
+
+  <!-- GNSS VCC -->
+  <rect x="50" y="604" width="1000" height="22" fill="#ffffff" stroke="#ced4da"/>
+  <rect x="60" y="609" width="16" height="12" fill="#ff8c00" rx="2"/>
+  <text x="98"  y="619" font-size="10" font-weight="700" fill="#212529">VCC</text>
+  <text x="260" y="619" font-size="10" fill="#212529">3V3</text>
+  <text x="440" y="619" font-size="10" fill="#212529">Pin 4 · "+"</text>
+  <text x="640" y="619" font-size="10" fill="#212529" font-weight="700">Orange</text>
+  <text x="830" y="619" font-size="10" fill="#495057">Module accepts 3.3–5 V DC (safe to feed from Uno Q 3V3 or 5V pin)</text>
+
+  <!-- GNSS GND -->
+  <rect x="50" y="626" width="1000" height="22" fill="#fdfdff" stroke="#ced4da"/>
+  <rect x="60" y="631" width="16" height="12" fill="#1a1a1a" rx="2"/>
+  <text x="98"  y="641" font-size="10" font-weight="700" fill="#212529">GND</text>
+  <text x="260" y="641" font-size="10" fill="#212529">GND</text>
+  <text x="440" y="641" font-size="10" fill="#212529">Pin 3 · "−"</text>
+  <text x="640" y="641" font-size="10" fill="#212529" font-weight="700">Black</text>
+  <text x="830" y="641" font-size="10" fill="#495057">Common ground with Uno Q</text>
+
+  <!-- GNSS SDA -->
+  <rect x="50" y="648" width="1000" height="22" fill="#ffffff" stroke="#ced4da"/>
+  <rect x="60" y="653" width="16" height="12" fill="#e91e63" rx="2"/>
+  <text x="98"  y="663" font-size="10" font-weight="700" fill="#212529">SDA</text>
+  <text x="260" y="663" font-size="10" fill="#212529">SDA (or A4)</text>
+  <text x="440" y="663" font-size="10" fill="#212529">Pin 1 · "D/T"</text>
+  <text x="640" y="663" font-size="10" fill="#212529" font-weight="700">Pink</text>
+  <text x="830" y="663" font-size="10" fill="#495057">Silkscreen "D/T" (data/TX) — I²C data line in I²C mode</text>
+
+  <!-- GNSS SCL -->
+  <rect x="50" y="670" width="1000" height="22" fill="#fdfdff" stroke="#ced4da"/>
+  <rect x="60" y="675" width="16" height="12" fill="#6d4c41" rx="2"/>
+  <text x="98"  y="685" font-size="10" font-weight="700" fill="#212529">SCL</text>
+  <text x="260" y="685" font-size="10" fill="#212529">SCL (or A5)</text>
+  <text x="440" y="685" font-size="10" fill="#212529">Pin 2 · "C/R"</text>
+  <text x="640" y="685" font-size="10" fill="#212529" font-weight="700">Brown</text>
+  <text x="830" y="685" font-size="10" fill="#495057">Silkscreen "C/R" (clock/RX) — I²C clock line in I²C mode</text>
+
+  <!-- ================================================================== -->
+  <!-- ============ microSD storage info panel =========================== -->
+  <!-- ================================================================== -->
+  <rect x="30" y="710" width="1040" height="94" fill="#f1f8e9" stroke="#52a441" stroke-width="1" rx="4"/>
+  <text x="550" y="730" text-anchor="middle" font-size="12" font-weight="700" fill="#2f6321">microSD storage — via USB hub, no GPIO wiring</text>
+  <text x="550" y="748" text-anchor="middle" font-size="10" fill="#3d7d31">Plug a standard USB microSD card reader into a powered USB hub, then plug the hub into the Uno Q's USB-C port.</text>
+  <text x="550" y="762" text-anchor="middle" font-size="10" fill="#3d7d31">Debian on the QRB2210 MPU mounts the reader as a USB mass-storage block device (e.g. /dev/sda1) — access it like any USB stick.</text>
+  <text x="550" y="778" text-anchor="middle" font-size="10" fill="#3d7d31" font-style="italic">Avoids the SE0 register / SPI bug entirely, and gives the MPU full-speed direct access to the card without going through the MCU.</text>
+  <text x="550" y="796" text-anchor="middle" font-size="9" fill="#6c757d" font-style="italic">Tip: use a powered hub if you're chaining the reader with other peripherals — the Uno Q's USB-C port supplies ≈500 mA in host mode.</text>
+
+  <!-- Footer -->
+  <rect y="820" width="1100" height="20" fill="#ffffff"/>
+  <rect y="819" width="1100" height="1" fill="#dee2e6"/>
+  <text x="24"  y="834" font-size="9" fill="#52a441" font-weight="600">TrailCurrent</text>
+  <text x="110" y="834" font-size="9" fill="#6c757d">Uno Q example v0.4 — DFRobot Gravity GNSS on I²C · microSD via USB hub on USB-C</text>
+</svg>

@@ -1,0 +1,13 @@
+# APPEND these lines to the existing
+#   variants/arduino_uno_q_stm32u585xx/arduino_uno_q_stm32u585xx.conf
+# in the Arduino Zephyr core. Do NOT replace the file - the stock conf
+# turns on ADC, DAC, PWM, DMA, SPI, entropy, cache, and threading that
+# every other sketch relies on. We are only adding CAN.
+#
+# CONFIG_CAN_FD_MODE is intentionally NOT enabled - this project only
+# needs classic CAN 2.0. The Uno Q's peripheral is FDCAN hardware but
+# it can operate in classic mode; leaving FD off avoids the FD-related
+# quirks Merlin513 hit in the forum thread.
+
+CONFIG_CAN=y
+CONFIG_CAN_STM32_FDCAN=y

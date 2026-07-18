@@ -1,0 +1,225 @@
+:root {
+    --hud-bg: rgba(10, 12, 16, 0.72);
+    --hud-fg: #f3f5f8;
+    --hud-accent: #4a90d9;
+    --ctrl-bg: rgba(20, 22, 26, 0.85);
+    --ctrl-fg: #ffffff;
+    --ctrl-border: rgba(255, 255, 255, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    background: #000;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--hud-fg);
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+#map {
+    position: absolute;
+    inset: 0;
+}
+
+#hud {
+    position: absolute;
+    top: env(safe-area-inset-top, 12px);
+    left: 12px;
+    padding: 10px 14px;
+    background: var(--hud-bg);
+    border: 1px solid var(--ctrl-border);
+    border-radius: 10px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    font-size: 13px;
+    line-height: 1.35;
+    max-width: calc(100vw - 24px);
+    pointer-events: none;
+    z-index: 2;
+}
+
+#hud-status {
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+#hud-coords {
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+    font-size: 12px;
+    opacity: 0.85;
+}
+
+#hud-coords:empty { display: none; }
+
+#controls {
+    position: absolute;
+    right: 12px;
+    bottom: calc(env(safe-area-inset-bottom, 12px) + 12px);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 2;
+}
+
+.ctrl-btn {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: var(--ctrl-bg);
+    color: var(--ctrl-fg);
+    border: 1px solid var(--ctrl-border);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform 0.05s ease, background 0.15s ease;
+}
+
+.ctrl-btn:active {
+    transform: scale(0.94);
+    background: rgba(74, 144, 217, 0.35);
+}
+
+.ctrl-btn svg {
+    width: 22px;
+    height: 22px;
+}
+
+/* Search box — top-center, matches the HUD's translucent-dark aesthetic. */
+#search {
+    position: absolute;
+    top: env(safe-area-inset-top, 12px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(520px, calc(100vw - 24px));
+    z-index: 3;
+    pointer-events: auto;
+}
+
+#search-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--hud-bg);
+    border: 1px solid var(--ctrl-border);
+    border-radius: 10px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 8px 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+#search-icon {
+    width: 18px;
+    height: 18px;
+    opacity: 0.7;
+    flex-shrink: 0;
+}
+
+#search-input {
+    flex: 1;
+    background: transparent;
+    border: 0;
+    outline: 0;
+    color: var(--hud-fg);
+    font-size: 14px;
+    font-family: inherit;
+    padding: 4px 0;
+    min-width: 0;
+}
+
+#search-input::placeholder {
+    color: rgba(243, 245, 248, 0.55);
+}
+
+#search-clear {
+    background: transparent;
+    border: 0;
+    color: var(--hud-fg);
+    padding: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+}
+
+#search-clear svg { width: 14px; height: 14px; }
+#search-clear:hover { background: rgba(255, 255, 255, 0.08); }
+
+#search-results {
+    margin-top: 6px;
+    background: var(--hud-bg);
+    border: 1px solid var(--ctrl-border);
+    border-radius: 10px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+    max-height: 60vh;
+    overflow-y: auto;
+    display: none;
+}
+
+.search-result {
+    display: block;
+    width: 100%;
+    padding: 10px 14px;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    color: var(--hud-fg);
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.search-result:last-child { border-bottom: 0; }
+
+.search-result:hover,
+.search-result:focus {
+    background: rgba(74, 144, 217, 0.18);
+    outline: 0;
+}
+
+.search-result-name {
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.search-result-meta {
+    margin-top: 2px;
+    font-size: 11px;
+    opacity: 0.65;
+    text-transform: capitalize;
+}
+
+.search-marker {
+    width: 20px;
+    height: 20px;
+    background: #ff5253;
+    border: 3px solid #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* Attribution — MapLibre injects it; make it match the HUD */
+.maplibregl-ctrl-attrib {
+    background: var(--hud-bg) !important;
+    color: var(--hud-fg) !important;
+    border-radius: 6px !important;
+    font-size: 10px !important;
+    padding: 3px 8px !important;
+}
+.maplibregl-ctrl-attrib a { color: var(--hud-accent) !important; }

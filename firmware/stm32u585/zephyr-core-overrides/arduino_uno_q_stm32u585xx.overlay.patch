@@ -1,0 +1,29 @@
+// APPEND this block to the existing
+//   variants/arduino_uno_q_stm32u585xx/arduino_uno_q_stm32u585xx.overlay
+// in the Arduino Zephyr core. Do NOT replace the file - the stock
+// overlay defines every pin's role, the flash partitions, PWM timers,
+// and the whole zephyr,user{} block. We are only enabling FDCAN1
+// and routing PA11/PA12 to it.
+//
+// PA11 (D5) is also listed for TIM1_CH4 PWM in the stock zephyr,user
+// pwms{} table. Nothing enforces exclusive muxing at the Zephyr level
+// yet (see arduino/ArduinoCore-zephyr PR #269), so leaving both
+// declarations in place is fine as long as no sketch calls analogWrite
+// on D5 while using CAN. If you do want to reclaim the pin cleanly,
+// comment out the D5/PA11 lines in the pwm-pin-gpios and pwms sections
+// of the same overlay.
+
+&fdcan1 {
+    status = "okay";
+    pinctrl-0 = <&fdcan1_tx_pa12 &fdcan1_rx_pa11>;
+    pinctrl-names = "default";
+    clocks = <&rcc STM32_CLOCK(APB1_2, 9)>,
+             <&rcc STM32_SRC_PLL1_Q FDCAN1_SEL(1)>;
+    bus-speed = <500000>;
+};
+
+/ {
+    chosen {
+        zephyr,canbus = &fdcan1;
+    };
+};
